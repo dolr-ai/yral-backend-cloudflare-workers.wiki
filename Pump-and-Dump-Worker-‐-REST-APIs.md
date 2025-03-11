@@ -22,7 +22,7 @@ const serNat = new Uint32Array([4287376357, 1545550479, 1899923286, 2650316877, 
 const rawBuf = Buffer.copyBytesFrom(serNat);
 rawBuf.reverse();
 // 9541384348283910805409250845774078305417477210061026956453512132438522604517n
-const bigIntVal = BigInt(`0x${rawBuf.toString()}`);
+const bigIntVal = BigInt(`0x${rawBuf.toString(16)}`);
 ```
 
 ### `e8s`
