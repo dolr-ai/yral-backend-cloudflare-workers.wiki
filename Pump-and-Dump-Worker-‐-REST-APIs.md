@@ -137,6 +137,11 @@ Return type:
 ]
 ```
 
+### Cents Withdrawal
+
+```
+// TODO
+```
 ## Extra Notes: Games played by the user
 
 The games that the user has played (and is playing) are stored in both the cloudflare worker. To get all the games for a given user:
