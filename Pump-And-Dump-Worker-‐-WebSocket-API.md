@@ -6,7 +6,7 @@ Production: `wss://yral-pump-n-dump.go-bazzinga.workers.dev/`
 
 ## Keywords
 
-See [Pump-and-Dump-Worker - REST-APIs](/Pump-and-Dump-Worker-%E2%80%90-REST-APIs#keywords)
+See [Pump-and-Dump-Worker - REST-APIs](Pump-and-Dump-Worker-%E2%80%90-REST-APIs#keywords)
 
 ## Establishing Connection
 
