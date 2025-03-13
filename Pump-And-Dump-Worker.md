@@ -6,4 +6,4 @@
 
 ## Websocket API
 
-### TODO
+[Pump and Dump Worker - Websocket API](Pump-And-Dump-Worker-‐-WebSocket-API)
