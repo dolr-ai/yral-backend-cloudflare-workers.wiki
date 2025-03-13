@@ -29,8 +29,8 @@ const bigIntVal = BigInt(`0x${rawBuf.toString(16)}`);
 
 ```
 1 DOLR = 10^8 e8s
-100 DOLR = 1 DOLR
-=> 1 DOLR = 10^6 e8s
+100 CENTS = 1 DOLR
+=> 1 CENTS = 10^6 e8s
 ```
 
 ### `game_canister`
