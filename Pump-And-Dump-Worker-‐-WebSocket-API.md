@@ -14,10 +14,14 @@ The websocket for a pump/dump game lives on `/ws/:game_canister/:token_root`
 
 The following **query parameters** are further required:
 - `sender=<user_canister>`
-- `signature=<JSON Object>`
+- `signature=<YRAL Signature, JSON encoded, then URL encoded>`
 
-```
-TODO: Document how to create a signature
+The following message needs to be signed with `@yral-dapp/identity`
+
+```js
+const message = new Message()
+  .withMethodName("pump_or_dump_worker")
+  .withArgs([IDL.Principal, IDL.Principal], [/*Same as :game_canister*/, /*Same as :token_root*/]);
 ```
 
 Example URL for the websocket connection: `wss://yral-pump-n-dump.go-bazzinga.workers.dev/ws/75ien-yaaaa-aaaap-qlw5a-cai/orl2e-qyaaa-aaaap-qmvcq-cai?sender=maj6q-yrgj6-lsiip-d7a3z-zkjbj-xz4du-46wre-cseqv-g54hm-jze4t-qqe&signature=<very large json object>`
