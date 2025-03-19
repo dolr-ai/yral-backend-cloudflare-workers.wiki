@@ -25,6 +25,15 @@ rawBuf.reverse();
 const bigIntVal = BigInt(`0x${rawBuf.toString(16)}`);
 ```
 
+Converting JS BigInt to Serialized Nat:
+
+```js
+const bigIntVal = BigInt("9541384348283910805409250845774078305417477210061026956453512132438522604517");
+const rawBuf = Buffer.from(bigIntVal.toString(16), "hex")
+rawBuf.reverse()
+const serNat = Array.from(new Uint32Array(rawBuf.buffer, rawBuf.byteOffset, rawBuf.length / Uint32Array.BYTES_PER_ELEMENT))
+```
+
 ### `e8s`
 
 ```
@@ -40,6 +49,10 @@ Principal of the canister of the CreatorDAO token’s creator
 ### `token_root`
 
 the Principal of the “SNS Token Root” of the specific CreatorDAO token
+
+### `<Yral Signature>`
+
+JSON encoded signature from https://github.com/yral-dapp/yral-identity-ts/pkgs/npm/identity
 
 ## APIs
 
@@ -139,9 +152,20 @@ Return type:
 
 ### Cents Withdrawal
 
+```jsonc
+POST /claim_gdollr
+
+{"sender": /*<Principal, string encoded>*/, "amount": /*<Nat>*/, "signature": /*<Yral Signature>*/}
 ```
-// TODO
+
+The following message must be signed from `@yral-dapp/identity`
+
+```ts
+const message = new Message()
+  .withMethodName('pump_or_dump_worker_claim')
+  .withArgs([IDL.Nat], [BigInt(1000)]); // replace BigInt(1000) with your amount
 ```
+
 ## Extra Notes: Games played by the user
 
 The games that the user has played (and is playing) are stored in both the cloudflare worker. To get all the games for a given user:
