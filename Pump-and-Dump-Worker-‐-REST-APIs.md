@@ -155,7 +155,7 @@ Return type:
 ```jsonc
 POST /claim_gdollr
 
-{"sender": /*<Principal, string encoded>*/, "amount": /*<Nat>*/, "signature": /*<Yral Signature>*/}
+{"sender": /*<Principal, string encoded>*/, "amount": /*<Nat>, as e8s*/, "signature": /*<Yral Signature>*/}
 ```
 
 The following message must be signed from `@yral-dapp/identity`
