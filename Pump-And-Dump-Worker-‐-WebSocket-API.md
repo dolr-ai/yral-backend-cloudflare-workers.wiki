@@ -13,7 +13,7 @@ See [Pump-and-Dump-Worker - REST-APIs](Pump-and-Dump-Worker-%E2%80%90-REST-APIs#
 The websocket for a pump/dump game lives on `/ws/:game_canister/:token_root`
 
 The following **query parameters** are further required:
-- `sender=<user_canister>`
+- `sender=<user_principal>`
 - `signature=<YRAL Signature, JSON encoded, then URL encoded>`
 
 The following message needs to be signed with `@yral-dapp/identity`
