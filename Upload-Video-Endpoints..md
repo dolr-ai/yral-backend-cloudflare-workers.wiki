@@ -1,8 +1,29 @@
-## Endpoints
+
+
+## Sequence diagram
+
+```mermaid
+sequenceDiagram
+   external-client ->> Cloudflare-worker: requests a signed url to upload user video.   
+   Note over Cloudflare-worker: creates new entry in kv and stores video uid
+   Cloudflare-worker -->> external-client: returns signed url to upload video.
+   external-client ->> Cloudflare-streams: starts uloading video (This would happen even before the user clicks on the upload button)
+    alt user uploads video
+        external-client ->> Cloudflare-worker: sends metadata of video along with user delegated identity
+        Note over Cloudflare-worker: stores the video metadata in kv for the video uid.
+        Cloudflare-streams ->> Cloudflare-worker: sends request to mark video as ready
+        Note over Cloudflare-worker: adds video to canisters using users delegated identity and emits respective events.
+    else user cancels upload
+        Note over Cloudflare-worker: deletes kv storage after 30 days and deletes video.
+    end
+   
+```
+
 
 ## Base url
 `https://yral-upload-video.go-bazzinga.workers.dev/`
 
+## Endpoints
 
 ### GET /get_upload_url
 
