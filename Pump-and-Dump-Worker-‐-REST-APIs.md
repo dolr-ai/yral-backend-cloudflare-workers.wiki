@@ -166,13 +166,6 @@ const message = new Message()
   .withArgs([IDL.Nat], [BigInt(1000)]); // replace BigInt(1000) with your amount
 ```
 
-## Extra Notes: Games played by the user
-
-The games that the user has played (and is playing) are stored in both the cloudflare worker. To get all the games for a given user:
-
-1. Fetch pending games from the cloudflare worker 
-2. Fetch Completed games from Individual User Canister
-
 ### Total Pump/Dump count
 
 ```http
@@ -192,3 +185,10 @@ Response:
   "round": 10
 }
 ```
+
+## Extra Notes: Games played by the user
+
+The games that the user has played (and is playing) are stored in both the cloudflare worker. To get all the games for a given user:
+
+1. Fetch pending games from the cloudflare worker 
+2. Fetch Completed games from Individual User Canister
