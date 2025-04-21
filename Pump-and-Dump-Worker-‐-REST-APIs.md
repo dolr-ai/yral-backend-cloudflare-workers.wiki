@@ -173,3 +173,22 @@ The games that the user has played (and is playing) are stored in both the cloud
 1. Fetch pending games from the cloudflare worker 
 2. Fetch Completed games from Individual User Canister
 
+### Total Pump/Dump count
+
+```http
+GET /total_bets_info/:game_canister/:token_root
+Authorization: Bearer <JWT>
+```
+
+Get the total pump/dump count, along with round info for a given token
+
+
+Response:
+
+```jsonc
+{
+  "pumps": 123,
+  "dumps": 321,
+  "round": 10
+}
+```
