@@ -22,16 +22,39 @@ const serNat = new Uint32Array([4287376357, 1545550479, 1899923286, 2650316877, 
 const rawBuf = Buffer.copyBytesFrom(serNat);
 rawBuf.reverse();
 // 9541384348283910805409250845774078305417477210061026956453512132438522604517n
-const bigIntVal = BigInt(`0x${rawBuf.toString(16)}`);
+const bigIntVal = BigInt(`0x${rawBuf.toString("hex")}`);
 ```
 
 Converting JS BigInt to Serialized Nat:
 
 ```js
+function bufferToUint32ArrayPadded(buffer) {
+  const remainder = buffer.length % 4;
+  if (remainder === 0) {
+    return new Uint32Array(buffer.buffer, buffer.byteOffset, buffer.length / 4);
+  }
+
+  // Create a new Buffer with padding
+  const paddedLength = buffer.length + (4 - remainder);
+  const paddedBuffer = Buffer.alloc(paddedLength);
+  buffer.copy(paddedBuffer);
+
+  return new Uint32Array(paddedBuffer.buffer, paddedBuffer.byteOffset, paddedLength / 4);
+}
+
+function bigintToHexPadded(value) {
+  let hex = value.toString(16); // Convert to hex
+  if (hex.length % 2 !== 0) {
+    hex = '0' + hex; // Pad to even length
+  }
+  return hex;
+}
+
 const bigIntVal = BigInt("9541384348283910805409250845774078305417477210061026956453512132438522604517");
-const rawBuf = Buffer.from(bigIntVal.toString(16), "hex")
+let rawBuf = Buffer.from(bigintToHexPadded(bigIntVal), "hex")
 rawBuf.reverse()
-const serNat = Array.from(new Uint32Array(rawBuf.buffer, rawBuf.byteOffset, rawBuf.length / Uint32Array.BYTES_PER_ELEMENT))
+const serNat = Array.from(bufferToUint32ArrayPadded(rawBuf))
+console.log(serNat)
 ```
 
 ### `e8s`
