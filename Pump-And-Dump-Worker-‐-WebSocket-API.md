@@ -260,7 +260,7 @@ state["winning_pot"] = 0
 ```ts
 function calculate_reward(total_reward_pool: <Nat>, total_bet_count: number, user_bet_count: number) {
     const reward_bigint = /* Deserialize total_reward_pool */
-    const reward = (total_reward_pool * user_bet_count) / total_bet_count;
+    const reward = (reward_bigint * user_bet_count) / total_bet_count;
 
     return reward;
 }
