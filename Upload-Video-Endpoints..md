@@ -25,7 +25,7 @@ sequenceDiagram
 
 ## Endpoints
 
-### GET /get_upload_url
+### GET /get_upload_url [deprecated]
 
 Retrieves an upload URL for video uploads.
 
@@ -54,6 +54,26 @@ Example Response
   }
 }
 ```
+
+### GET /get_upload_url_v2
+
+Retrieves an upload URL for video uploads.
+
+Example Response 
+
+```js
+{
+  "message": "Upload URL retrieved successfully",
+  "success": true,
+  "data": {
+    "scheduledDeletion": "2025-04-10T00:00:00Z",  // Optional: when the upload URL will expire
+    "uid": "12345",                                // Optional: unique identifier for the upload session
+    "uploadURL": "https://upload.example.com/12345", // Optional: URL to upload the video
+    "watermark": null
+  }
+}
+```
+
 
 
 ### POST /update_metadata
