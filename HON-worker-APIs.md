@@ -1,19 +1,104 @@
+# Pump and Dump REST APIs provided by CF worker
+
+## Endpoints
+
 Prod - https://yral-hot-or-not.go-bazzinga.workers.dev/
 
 Staging - https://yral-hot-or-not-staging.go-bazzinga.workers.dev/
 
-# Referral APIs
+Note: Staging is not updated automatically, and generally reserved for testing PRs only
 
-### POST /referral_reward
+## Keywords
+
+### SATs
+Satoshis  
+1e8 sats = 1 BTC
+
+
+## APIs
+
+### Balance Info v2
 
 ```
-Body:  ReferralReqWithSignature in yral-common
+GET /v2/balance/:user_principal
+```
+
+Gets the balance info for the user
+
+Return Type:
+
+```jsonc
 {
-    "request": {
-        "referrer": Principal,
-        "referee" : Principal,
-    },
-    "signature": Signature,
+  "balance": "2000", // Unsigned Big Integer encoded as a radix 10 string
+  // The amount of Sats the user has been airdropped since their registration
+  "airdropped": "2000", // Unsigned Big Integer encoded as a radix 10 string
+}
+```
+
+### Balance Update
+
+```jsonc
+POST /update_balance/:user_principal
+Authorization: Bearer <JWT>
+
+{
+  "delta": "-210", // Big Integer (positive or negative) encoded as a radix 10 string
+  "is_airdropped": false, // Whether this balance update is an airdrop 
+}
+```
+
+Updates the balance for a user  
+
+Response:
+```
+"done"
+```
+
+Errors(**non-exhaustive**):
+
+**Invalid Airdrop**
+```
+"InvalidAirdropDelta"
+```
+
+If `"delta"` is negative and `"is_airdropped"` is true  
+
+**Insufficient Funds**
+```
+"InsufficientFunds"
+```
+
+When the user does not have sufficient funds, status code 400  
+
+**Internal Error**
+
+```jsonc
+{ "Internal": "internal error" }
+```
+
+Internal error, status code 500  
+
+**Internal Error**
+```jsonc
+INTERNAL_SERVER_ERROR
+```
+
+Error from cloudflare, status code 500  
+
+
+### Refer a user
+
+Body: ReferralReqWithSignature in yral-common
+
+```jsonc
+POST /referral_reward
+
+{
+  "request": {
+    "referrer": /*<Principal, string encoded>*/,
+    "referee": /*<Principal, string encoded>*/,
+  },
+  "signature": /*<Yral Signature>*/
 }
 ```
 
@@ -21,23 +106,28 @@ Signature - check this for computation - https://github.com/dolr-ai/hot-or-not-w
 
 Needs to be signed using referee delegated identity wire
 
-### POST /referral_history/:user_principal
+### Get the Referral History of a user
 
-```
-Body - PaginatedReferralsReq 
+```jsonc
+POST /referral_history/:user_principal
+
 {
-    "cursor": Option<u64>,
-    "limit": u64,
+    "cursor": null, /* Reuse from response */
+    "limit": 10, /* u64 */
 }
+```
 
 Response - PaginatedReferralsRes 
+```
 {
     "items": Vec<ReferralItem>,
     "cursor": Option<u64>,
 }
+```
 
 
 Example:
+```
 reverse paginated order
 Example : [1, 2, 3, 4, 5, ........., 1000]
 cursor = None, limit = 5
