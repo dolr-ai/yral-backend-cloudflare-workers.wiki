@@ -1,4 +1,4 @@
-# Pump and Dump REST APIs provided by CF worker
+# HoN REST APIs provided by CF worker
 
 ## Endpoints
 
@@ -16,6 +16,23 @@ Satoshis
 
 
 ## APIs
+
+### Balance WebSocket
+
+```
+/ws/balance/:user_principal
+```
+
+Live WebSocket for balance for a user.
+
+The following message is sent to the client whenever there is a balance update:
+```jsonc
+{
+  "balance": "2000", // Unsigned Big Integer encoded as a radix 10 string
+  // The amount of Sats the user has been airdropped since their registration
+  "airdropped": "2000", // Unsigned Big Integer encoded as a radix 10 string
+}
+```
 
 ### Balance Info v2
 
@@ -35,7 +52,67 @@ Return Type:
 }
 ```
 
+### Transactional Balance Update
+
+```jsonc
+POST /v2/update_balance/:user_principal
+Authorization: Bearer <JWT>
+
+{
+  "previous_balance": "100", // Balance of the user before making this call
+  "delta": "-210", // Big Integer (positive or negative) encoded as a radix 10 string
+  "is_airdropped": false, // Whether this balance update is an airdrop
+}
+```
+
+Updates the balance for a user, While ensuring consistency
+
+Response:
+```
+"done"
+```
+
+Errors(**non-exhaustive**):
+
+**Transaction Conflict**
+```
+{ "BalanceTransactionConflict": { "new_balance": "200" } }
+```
+
+When the `"previous_balance"` parameter does not match the user's balance. Clients can re-attempt with the new balance if its within expectations.
+
+**Invalid Airdrop**
+```
+"InvalidAirdropDelta"
+```
+
+If `"delta"` is negative and `"is_airdropped"` is true  
+
+**Insufficient Funds**
+```
+"InsufficientFunds"
+```
+
+When the user does not have sufficient funds, status code 400  
+
+**Internal Error**
+
+```jsonc
+{ "Internal": "internal error" }
+```
+
+Internal error, status code 500  
+
+**Internal Error**
+```jsonc
+INTERNAL_SERVER_ERROR
+```
+
+Error from cloudflare, status code 500  
+
 ### Balance Update
+
+**NOTE: prefer v2 endpoint instead**
 
 ```jsonc
 POST /update_balance/:user_principal
@@ -84,7 +161,6 @@ INTERNAL_SERVER_ERROR
 ```
 
 Error from cloudflare, status code 500  
-
 
 ### Refer a user
 
