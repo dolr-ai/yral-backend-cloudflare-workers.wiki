@@ -229,7 +229,7 @@ Authorization: Bearer <JWT>
 
 {
   "amount": 100, // SATS amount in u128
-  "memo_text": "mobile views",  // test to identify transfer type
+  "memo_text": "mobile views",  // text to identify transfer type
   "recipient_principal": "ebp2n-emlpn-pz52l-oymqw-gwyt3-uadux-4wamr-sbkva-ruwat-i2dbf-qqe" // princiapl to transfer to
 }
 ```
