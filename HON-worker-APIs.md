@@ -218,3 +218,29 @@ cursor = 4, limit = 5
 paginated_history = [5, 4, 3, 2, 1]
 next_cursor = None
 ```
+
+
+### Transfer ckbtc
+
+
+```jsonc
+POST /v2/transfer_ckbtc
+Authorization: Bearer <JWT>
+
+{
+  "amount": 100, // SATS amount in u128
+  "memo_text": "mobile views",  // test to identify transfer type
+  "recipient_principal": "ebp2n-emlpn-pz52l-oymqw-gwyt3-uadux-4wamr-sbkva-ruwat-i2dbf-qqe" // princiapl to transfer to
+}
+```
+
+Updates the balance for a user  
+
+Response: 200 OK
+```
+{
+    success: bool,
+    amount: u128,
+    recipient: String,
+}
+```
