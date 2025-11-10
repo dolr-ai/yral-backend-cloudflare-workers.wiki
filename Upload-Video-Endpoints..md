@@ -104,3 +104,23 @@ Example Response:
 ```
 
 
+### POST /mark_post_as_published
+
+Updates metadata and marks post ready to be uploaded to canisters.
+
+```js
+{
+  "post_id": "12345",                          // Unique identifier for the video
+  "delegated_identity_wire": <Delegated-Identity-Wire>
+}
+```
+
+Example Response:
+
+```js
+{
+  "message": null/String,
+  "success": Bool,
+  "data": {}/null
+}
+```
